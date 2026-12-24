@@ -1,7 +1,7 @@
 # pagaruyung.com — SEO 优化交付文档
 
 > 站点：Istano Basa Pagaruyung（Tanah Datar, Sumatra Barat, Indonesia）
-> 定位：第三方非营利双语（ID / EN）导览站，非官方、不冒充经营方
+> 定位：独立第三方双语（ID / EN）导览站，非官方、不冒充经营方
 > 技术栈：Astro 7 + Tailwind 4 + TypeScript + pnpm + Cloudflare Workers（静态资产）
 > 事实基线（2026-10）：Google Maps 4.7 / 17,768 评价；营业时间每日 08:00–18:00（Maps 快照 19 Okt 2026）；地址 Jl. Sutan Alam Bagagarsyah, Pagaruyung
 
