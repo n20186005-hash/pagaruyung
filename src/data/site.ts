@@ -60,13 +60,13 @@ export const ENTITY = {
 export const SITE_IDENTITY = {
   id: {
     disclaimer:
-      "Situs ini adalah proyek panduan pengunjung independen. Situs ini tidak berafiliasi dengan Istano Basa Pagaruyung, instansi pemerintah, atau operator komersial mana pun.",
+      "Situs ini adalah proyek panduan pengunjung independen. Kami tidak mewakili Istano Basa Pagaruyung, instansi pemerintah atau operator tur.",
     summarizedFrom:
       "Informasi diringkas dari Indonesia Travel, Kantor Wakil Presiden, catatan Google Maps bertanggal dan Wikimedia Commons.",
   },
   en: {
     disclaimer:
-      "This is an independent visitor-information guide. It is not affiliated with Istano Basa Pagaruyung, any government body, or any commercial operator.",
+      "This is an independent visitor-information guide. We do not represent Istano Basa Pagaruyung, any government body or any tour operator.",
     summarizedFrom:
       "Information is summarised from Indonesia Travel, the Vice-President’s Office, dated Google Maps listings and Wikimedia Commons.",
   },

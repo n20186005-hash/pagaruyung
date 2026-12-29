@@ -53,10 +53,38 @@ const routes=[
 <nav aria-label={t('Legenda rute','Route key')}>{routes.map((r,i)=><a href={'#r'+i} style={{borderColor:r.color}}>{i+1} · {r.name}</a>)}</nav>
 </figure>
 <p>{t('Skema kawasan, bukan skala jalan. Tiap rute berangkat dari dan kembali ke Batusangkar. Waktu termasuk jeda dan merupakan perkiraan untuk perencanaan. Cek jalan, jam, biaya dan izin dengan pengelola sebelum berangkat.','Area sketch, not to scale. Each loop starts and ends in Batusangkar. Times are planning allowances including breaks. Check roads, hours, charges and permissions with hosts before setting out.')}</p>
-{routes.map((r,i)=><section id={'r'+i} class="topic-section" style={{borderTop:'3px dashed '+r.color}} tabindex="-1">
+{routes.map((r,i)=><><section id={'r'+i} class="topic-section" style={{borderTop:'3px dashed '+r.color}} tabindex="-1">
 <h2>{i+1} · {r.name} · {r.time} {t('jam','h')}</h2><p>{r.note}</p>
-<ol>{r.stops.map(([name,slug,info])=><li><a href={topicHref(slug,lang)}>{name}</a><p>{info}</p></li>)}</ol></section>)}
+<ol>{r.stops.map(([name,slug,info])=><li><a href={topicHref(slug,lang)}>{name}</a><p>{info}</p></li>)}</ol></section>
+{i===2 && (
+  <aside class="padang-tour" aria-labelledby="padang-tour-title">
+    <h3 id="padang-tour-title">{t('Pilihan berbayar dari Padang · Tur privat 3 hari 2 malam','Paid option from Padang · Three-day private tour with two nights')}</h3>
+    <p>{t(
+      'Jika Anda tiba di Bandara Internasional Minangkabau, Padang, dan ingin menggabungkan istano dengan perjalanan keliling Sumatera Barat, paket ini mencakup penjemputan di bandara. Untuk perjalanan sehari dari Batusangkar atau kunjungan ke Sumpu, gunakan rute mandiri di atas. Paket ini tidak mencakup Desa Sumpu dan bukan tiket istano satuan.',
+      'Flying into Minangkabau International Airport in Padang? This West Sumatra tour includes airport pickup. For a day trip from Batusangkar or a visit to Sumpu, follow the independent route above. The tour skips Sumpu village and is not a stand-alone palace ticket.'
+    )}</p>
+    <p>{t(
+      'Hari kedua meliputi Istano Basa Pagaruyung (1 jam, tiket termasuk) dan Danau Singkarak (2 jam, akses tercantum gratis). Waktu tempuh antarkota tidak dicantumkan. Perkiraan waktu di peta hanya untuk rute mandiri.',
+      'Day two includes Pagaruyung Palace (one hour, admission included) and Lake Singkarak (two hours, admission listed as free). The operator gives no intercity driving times. The map estimates apply only to independent trips.'
+    )}</p>
+    <p>{t(
+      'Harga mencakup pemandu berbahasa Inggris, mobil ber-AC dengan sopir, dua malam penginapan, makan dan tiket masuk yang tercantum. Tiket pesawat, asuransi, jasa porter, tip dan kegiatan tambahan tidak termasuk. Tur tidak dapat diakses dengan kursi roda.',
+      'The price covers an English-speaking guide, an air-conditioned vehicle with driver, two nights of accommodation and the listed meals and entrance fees. Flights, insurance, porterage, tips and optional extras are excluded. The tour is not wheelchair accessible.'
+    )}</p>
+    <p><strong>{t('Pembayaran tidak dapat dikembalikan dan pemesanan tidak dapat diubah.','This booking is non-refundable and cannot be changed.')}</strong> {t('Periksa ketentuan khusus tur dan tanggal pilihan Anda di Viator sebelum memesan.','Check the specific terms for this tour and your dates on Viator before booking.')}</p>
+    <p>{t('Kami dapat menerima komisi jika Anda memesan melalui tautan afiliasi ini.','We may earn a commission if you book through this affiliate link.')}</p>
+    <a href="https://www.viator.com/tours/Padang/3-Days-Private-Padang-Tour-Minangkabau-Cultural-Center-Village-and-City-Tour/d50844-92029P572?pid=P00339361&mcid=42383&medium=link&campaign=pagaruyung-com" rel="sponsored">{t('Cek harga tur di Viator','Check tour prices on Viator')}</a>
+  </aside>
+)}
+</>)}
 <style>
+.padang-tour{margin:28px 0;padding:clamp(14px,3vw,28px);background:#f5ebd5;color:#163a32;border-inline-start:4px solid #175891}
+.padang-tour h3{font:700 24px/1.2 var(--serif)}
+.padang-tour p{margin:14px 0;line-height:1.6}
+.padang-tour a{box-sizing:border-box;justify-content:center;text-align:center;min-height:64px;width:min(100%,320px);padding:10px 12px;background:#163a32;color:#fff;font-size:17px;line-height:1.25;border-radius:6px}
+.padang-tour a:hover{background:#0b2921}
+.padang-tour a:focus-visible{outline:3px solid #175891;outline-offset:4px}
+@media(max-width:600px){.padang-tour a{width:100%}}
 figure{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 svg{width:min(100%,360px);height:auto}
 nav{display:grid;gap:10px;width:min(100%,260px)}

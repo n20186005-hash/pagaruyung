@@ -8,7 +8,7 @@ const { lang = "id" } = Astro.props;
 const copy = lang === "en"
   ? {
       settingsTitle: "Manage your consent on this device",
-      settingsText: "Essential storage keeps your choice available locally. Analytics loads only after you explicitly allow it. Marketing Cookies are not used on this site.",
+      settingsText: "Essential storage keeps your choice available locally. Google Analytics loads only after you explicitly allow it.",
       essential: "Essential storage",
       essentialText: "Required to remember your consent choices.",
       analytics: "Analytics",
@@ -19,11 +19,11 @@ const copy = lang === "en"
       reject: "Reject analytics",
       statusIdle: "Your current preference will be read from local storage when this page opens.",
       statusSaved: "Your Cookie choices have been saved on this device.",
-      statusRejected: "Analytics consent has been turned off on this device."
+      statusRejected: "Google Analytics consent has been turned off on this device."
     }
   : {
       settingsTitle: "Kelola persetujuan di perangkat ini",
-      settingsText: "Penyimpanan esensial menjaga pilihan Anda tetap tersimpan secara lokal. Analitik hanya dimuat setelah Anda mengizinkannya secara eksplisit. Situs ini tidak menggunakan Cookie pemasaran.",
+      settingsText: "Penyimpanan esensial menjaga pilihan Anda tetap tersimpan secara lokal. Google Analytics hanya dimuat setelah Anda mengizinkannya secara eksplisit.",
       essential: "Penyimpanan esensial",
       essentialText: "Diperlukan untuk mengingat pilihan persetujuan Anda.",
       analytics: "Analitik",
@@ -34,7 +34,7 @@ const copy = lang === "en"
       reject: "Tolak analitik",
       statusIdle: "Pilihan tersimpan saat ini akan dibaca dari penyimpanan lokal ketika halaman ini dibuka.",
       statusSaved: "Pilihan Cookie Anda telah disimpan di perangkat ini.",
-      statusRejected: "Persetujuan analitik telah dimatikan di perangkat ini."
+      statusRejected: "Persetujuan Google Analytics telah dimatikan di perangkat ini."
     };
 ---
 
