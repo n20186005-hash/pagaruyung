@@ -1,0 +1,68 @@
+---
+import {topicHref, type TopicLang} from '../data/topics.index';
+interface Props { lang:TopicLang }
+const {lang}=Astro.props;
+const t=(id:string,en:string)=>lang==='en'?en:id;
+const town='kota-batusangkar',palace='kerajaan-dan-istano-sekarang',lake='sumpu-lake-singkarak',rural='nagari-tuo-pariangan';
+const routes=[
+ {name:t('Budaya','Culture'),color:'#973924',time:'3–4',path:'M141 96 Q204 91 226 157 L198 121',
+ note:t('Untuk pencinta sejarah. Tanyakan akses Silinduang Bulan sebelum berangkat. Jika tertutup, tambah waktu di museum. Pulang naik mobil 15–25 menit.','For history lovers. Check Silinduang Bulan access before leaving. If closed, extend the museum visit. Allow 15–25 minutes by car back to town.'),
+ stops:[
+ ['Batusangkar',town,t('Pagi · 20 menit di pusat kota. Tentukan titik jemput di jalan umum dan sepakati ongkos.','Morning · 20 min in the centre. Pick a public meeting spot and agree the fare.')],
+ ['Istano Basa Pagaruyung',palace,t('Mobil 15–25 menit · 60–90 menit sebelum makan siang. Cek tiket di loket. Bandingkan bentuk gonjong dengan foto rekonstruksi bila tersedia.','Drive 15–25 min · 60–90 min before lunch. Check tickets at the counter. Compare the upswept roof with reconstruction photos if displayed.')],
+ ['Istano Silinduang Bulan','istano-silinduang-bulan',t('Mobil 5–15 menit · 20–30 menit menjelang siang. Amati rumah gadang dari tempat umum. Masuk hanya jika diundang.','Drive 5–15 min · 20–30 min around noon. Study the rumah gadang from a public spot. Enter only by invitation.')]]},
+ {name:t('Ekologi','Ecology'),color:'#286340',time:'6–7',path:'M141 96 Q44 103 37 194 Q5 176 21 153',
+ note:t('Untuk pengamat tanaman. Pesan pendamping desa sebelum berangkat dan minta jalur pendek sesuai kondisi tanah. Sisakan satu jam untuk makan dan 60–90 menit berkendara pulang.','For plant lovers. Arrange a village guide in advance and ask for a short circuit suited to ground conditions. Keep an hour for lunch and 60–90 minutes to drive back.'),
+ stops:[
+ ['Kampuang Minang Nagari Sumpu',lake,t('Mobil dari kota 60–90 menit · 30 menit pagi hari. Temui pemandu dan sepakati biaya kunjungan kebun.','Drive 60–90 min from town · 30 min in the morning. Meet the guide and agree orchard fees.')],
+ [t('Kebun sawo Sumpu','Sumpu sapodilla orchard'),lake,t('Jalan bersama pendamping 10–20 menit · 40 menit pagi. Cari buah di balik daun. Jangan memetik tanpa izin.','Walk with your host 10–20 min · 40 min in the morning. Look for fruit under the leaves. Ask before picking.')],
+ [t('Sawah Sumpu','Sumpu rice fields'),lake,t('Jalan 10–25 menit · 30 menit sebelum makan. Lihat saluran air dari jalur yang diizinkan. Lewati bila licin.','Walk 10–25 min · 30 min before lunch. Observe irrigation from a permitted path. Skip on slippery ground.')]]},
+ {name:t('Danau','Lake'),color:'#175891',time:'7–8',path:'M141 96 Q169 149 226 157 Q146 222 37 194 Q101 212 53 237',
+ note:t('Untuk pemotret lanskap. Pesan kendaraan pulang pergi dengan waktu tunggu dan cek titik tepi danau bersama warga. Sisakan makan siang dan 60–90 menit untuk pulang sebelum gelap.','For landscape photographers. Book a round trip with waiting time and check shore access with residents. Leave room for lunch and a 60–90 min drive home before dark.'),
+ stops:[
+ ['Istano Basa Pagaruyung',palace,t('Mobil dari kota 15–25 menit · 45–60 menit pagi. Cek akses halaman di loket dan amati siluet atap.','Drive 15–25 min from town · 45–60 min in the morning. Check courtyard entry at the counter and study the roof silhouette.')],
+ ['Nagari Sumpu',lake,t('Mobil 75–115 menit · 45–60 menit siang. Tanyakan harga makan dan jalan yang diizinkan ke air.','Drive 75–115 min · 45–60 min at midday. Ask about lunch prices and a permitted approach to the water.')],
+ ['Danau Singkarak · Sumpu',lake,t('Jalan 10–25 menit · 30–45 menit sore awal. Pastikan izin dan biaya setempat. Bingkai bukit dari darat tanpa menghalangi nelayan.','Walk 10–25 min · 30–45 min in early afternoon. Check permission and local charges. Frame the hills from land clear of fishing crews.')]]},
+ {name:t('Keluarga','Family'),color:'#703f85',time:'2–3',path:'M141 96 Q193 112 220 165 C253 181 248 133 226 157',
+ note:t('Untuk anak yang suka mencari bentuk. Tanyakan jalur minim tangga dan ruang yang dibuka di loket. Istirahat setelah satu ruang. Pulang naik mobil 15–25 menit.','For children who like spotting shapes. Ask at the counter about step-free options and open rooms. Rest after one gallery. Drive 15–25 min back.'),
+ stops:[
+ [t('Pintu masuk Istano Basa','Istano Basa entrance'),'parkir-dan-pintu-masuk',t('Mobil dari kota 15–25 menit · 15–25 menit pagi. Tanyakan tiket anak dan tentukan tempat bertemu.','Drive 15–25 min from town · 15–25 min in the morning. Check child tickets and choose a meeting point.')],
+ [t('Halaman Istano Basa','Istano Basa forecourt'),'arsitektur-minangkabau',t('Jalan 3–5 menit · 20 menit pagi. Hitung ujung gonjong dari area pengunjung dalam batas tiket.','Walk 3–5 min · 20 min in the morning. Count the roof tips from the visitor area covered by your entry.')],
+ [t('Ruang pamer Istano Basa','Istano Basa gallery'),'ruang-dalam-dan-pameran',t('Jalan 5–10 menit termasuk tangga · 25–40 menit sebelum makan. Cek izin masuk. Cari pola berulang tanpa menyentuh ukiran.','Walk 5–10 min including stairs · 25–40 min before lunch. Confirm access. Spot repeating patterns without touching carvings.')]]},
+ {name:t('Nagari','Village'),color:'#925b04',time:'4–5',path:'M141 96 Q94 46 45 65 l-13 8',
+ note:t('Untuk jalan santai. Atur penjemputan di tepi kampung agar mobil tidak menutup gang. Tambahkan makan siang dan perjalanan pulang 30–50 menit.','For slow walks. Arrange pickup at the village edge to keep lanes clear. Add lunch and a 30–50 min return drive.'),
+ stops:[
+ ['Batusangkar',town,t('Pagi · 30 menit. Cari sarapan di pusat kota, tanyakan harga sebelum memesan.','Morning · 30 min. Find breakfast in town and check prices before ordering.')],
+ ['Nagari Tuo Pariangan',rural,t('Mobil 30–50 menit · 45–60 menit pagi. Cek biaya setempat. Lihat susunan rumah dan sawah dari jalan umum.','Drive 30–50 min · 45–60 min in the morning. Check local fees. Observe how houses and rice fields fit together from a public lane.')],
+ ['Masjid Islah',rural,t('Jalan 10–20 menit · 15–25 menit menjelang siang di luar waktu salat. Lihat dari luar, ikuti arahan pengurus dan hindari memotret jemaah.','Walk 10–20 min · 15–25 min in late morning outside prayers. View from outside, follow the caretaker’s guidance and avoid photographing worshippers.')]]}
+];
+---
+<figure>
+<svg role="img" aria-label={t('Skema lima rute dari Batusangkar','Five routes from Batusangkar')} viewBox="0 0 260 290">
+<rect width="260" height="290" rx="16" fill="#f5ebd5"/>
+<path d="M0 121 Q55 88 83 117 T194 63 L260 90 V0 H0Z" fill="#e0e5ce"/>
+<path d="M15 290 Q9 210 55 222 T153 290" fill="#afdbde"/>
+{routes.map(r=><path d={r.path} stroke={r.color} stroke-width="3.5" fill="none" stroke-dasharray="6 4"/>)}
+{[[141,96],[45,65],[226,157],[37,194],[53,237]].map(([x,y])=><circle cx={x} cy={y} r="5" fill="#163a32" stroke="white" stroke-width="2"/>)}
+<g font-size="14" font-weight="700" fill="#15392d">
+<text x="12" y="46">Pariangan</text><text x="111" y="48">Batusangkar</text>
+<text x="215" y="28">{lang==='id'?'U':'N'} ↑</text>
+<text x="75" y="154">Pagaruyung</text><text x="12" y="217">Sumpu</text>
+<text x="15" y="264">Danau Singkarak</text>
+</g></svg>
+<nav aria-label={t('Legenda rute','Route key')}>{routes.map((r,i)=><a href={'#r'+i} style={{borderColor:r.color}}>{i+1} · {r.name}</a>)}</nav>
+</figure>
+<p>{t('Skema kawasan, bukan skala jalan. Tiap rute berangkat dari dan kembali ke Batusangkar. Waktu termasuk jeda dan merupakan perkiraan untuk perencanaan. Cek jalan, jam, biaya dan izin dengan pengelola sebelum berangkat.','Area sketch, not to scale. Each loop starts and ends in Batusangkar. Times are planning allowances including breaks. Check roads, hours, charges and permissions with hosts before setting out.')}</p>
+{routes.map((r,i)=><section id={'r'+i} class="topic-section" style={{borderTop:'3px dashed '+r.color}} tabindex="-1">
+<h2>{i+1} · {r.name} · {r.time} {t('jam','h')}</h2><p>{r.note}</p>
+<ol>{r.stops.map(([name,slug,info])=><li><a href={topicHref(slug,lang)}>{name}</a><p>{info}</p></li>)}</ol></section>)}
+<style>
+figure{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+svg{width:min(100%,360px);height:auto}
+nav{display:grid;gap:10px;width:min(100%,260px)}
+a{display:flex;align-items:center;min-height:50px;text-decoration:underline;font-weight:700}
+nav a{border-left:6px dashed;padding-left:16px;background:#f3ead8}
+ol{list-style:decimal;padding-left:24px}
+section{margin:28px 0;scroll-margin-top:130px}
+</style>
+

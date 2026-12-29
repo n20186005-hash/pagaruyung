@@ -1,4 +1,5 @@
-import type { TopicContent } from "./topics.types";
+import { mapTopics } from "./mapTopics";
+import type { TopicContent, TopicGroup } from "./topics.types";
 export type { TopicGroup } from "./topics.types";
 import { topicsA1 } from "./topics.a1";
 import { topicsA2 } from "./topics.a2";
@@ -80,6 +81,7 @@ const ALL: Record<string, TopicRecord> = {
   ...topicsD2,
   ...topicsD3,
   ...topicsD4,
+  ...mapTopics,
 };
 
 export interface TopicEntry {

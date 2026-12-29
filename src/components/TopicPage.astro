@@ -1,4 +1,5 @@
 ---
+import TravelMap from "./TravelMap.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteFooter from "./SiteFooter.astro";
 import type { TopicContent } from "../data/topics.types";
@@ -17,6 +18,7 @@ interface Props {
 
 const { topic, slug, lang, group, site } = Astro.props;
 
+const isMapGuide = slug === "pagaruyung-travel-map" || slug === "sumpu-lake-singkarak";
 const title = topic.metaTitle;
 const description = topic.metaDescription;
 const groupName = groupLabel(group, lang);
@@ -45,7 +47,7 @@ const alternateLang = lang === "en" ? "id" : "en";
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <header class="topic-header" id="top">
+  <header class="topic-header" data-map-guide={isMapGuide || undefined} id="top">
     <div class="content-wrap topic-header-bar">
       <a class="brand" href={homeHref} aria-label="Istano Basa Pagaruyung">
         <svg class="brand-mark" viewBox="0 0 54 44" aria-hidden="true">
@@ -87,7 +89,7 @@ const alternateLang = lang === "en" ? "id" : "en";
     </div>
   </header>
 
-  <main class="topic-main">
+  <main class="topic-main" data-map-guide={isMapGuide || undefined}>
     <nav class="breadcrumb content-wrap" aria-label="Breadcrumb">
       <a href={homeHref}>{homeLabel}</a>
       <span aria-hidden="true">/</span>
@@ -98,6 +100,7 @@ const alternateLang = lang === "en" ? "id" : "en";
       <p class="section-label"><span>●</span> {groupName}</p>
       <h1>{topic.h1}</h1>
       <p class="topic-lead">{topic.lead}</p>
+      {slug === "pagaruyung-travel-map" && <TravelMap {lang} />}
 
       {
         topic.image && (
@@ -179,3 +182,17 @@ const alternateLang = lang === "en" ? "id" : "en";
 
   <SiteFooter {lang} />
 </BaseLayout>
+
+<style is:global>
+  .topic-header[data-map-guide] .topic-nav {color:#fff}
+  .topic-main[data-map-guide] {overflow-wrap:anywhere}
+  [data-map-guide] :focus-visible {outline:3px solid #b06019;outline-offset:3px}
+  [data-map-guide] :is(a,summary) {scroll-margin-block:135px}
+  .topic-header[data-map-guide] .topic-nav a {display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
+  @media(max-width:600px){
+    .topic-header[data-map-guide] {position:static}
+    [data-map-guide] .topic-header-bar {flex-direction:column;gap:6px;padding:14px 0}
+    [data-map-guide] .related-grid {grid-template-columns:minmax(0,1fr)}
+    [data-map-guide] .topic-article h1 {font-size:34px}
+  }
+</style>
